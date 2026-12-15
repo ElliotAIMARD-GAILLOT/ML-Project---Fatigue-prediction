@@ -2,19 +2,22 @@
 
 Machine Learning project, Centrale Lyon, 2026. Nael El Dajani, Elliot Aimard Gaillot, Chloé Savy.
 
-We predict the fatigue index (`fatigue_index`, from 15 to 270) of a football or basketball player at the end of a training session, from the measurements of that session. Sessions are split at random: 60% train, 20% validation, 20% test.
+We predict the fatigue index (`fatigue_index`, from 15 to 270) of a football or basketball player at the end of a training session, from the measurements of that session. Sessions are split by athletes: athletes the model sees a lot, a bit, or never.
 
-We compare a decision tree, a random forest, a linear regression and a Lasso. Final model: **Lasso**, R2 = 0.69 and RMSE = 14.0 on the test set, with no overfitting. Training load is by far the main driver of fatigue.
+We compare a decision tree, a random forest, a linear regression and a Lasso. Final model: **Lasso**, R2 = 0.69 and RMSE = 14.3 on the test set, and still R2 = 0.66 on athletes never seen. Training load is by far the main driver of fatigue.
 
 ## Files
 
 - `data/multimodal_sports_injury_dataset_kaggle.csv`: the data (Kaggle)
-- `fatigue.ipynb`: the whole project (data, preprocessing, models, results, demo)
+- `functions.py`: the simple functions shared by the notebooks (load, fill missing values, prepare, split by athletes, scores)
+- `athlete-fatigue-preprocessing.ipynb`: data, missing values, choice of the target, correlations, split by athletes
+- `athlete-fatigue-regression.ipynb`: predicting the fatigue index (models, results by group of athletes, demo)
+- `athlete-fatigue-classification.ipynb`: predicting a high risk of injury (`injury_occurred` = 2 against 0 and 1) with SVC and logistic regression, and finding the fatigue threshold (≈ 77) from which the staff should take measures
 - `README.md`: this file
 
 ## Run
 
 ```sh
 uv sync
-uv run jupyter notebook fatigue.ipynb   # run all the cells, the demo opens in the last one
+uv run jupyter notebook   # open the notebooks in this order: preprocessing, regression, classification
 ```
